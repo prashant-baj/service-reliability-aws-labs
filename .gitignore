@@ -1,0 +1,25 @@
+# Terraform working files and state (state lives in your group's S3 bucket)
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# Python
+__pycache__/
+*.pyc
+
+# ------------------------------------------------------------------
+# Labs not released yet.
+# Facilitator: before each session, delete that session's line, then
+#   git add labs/<folder> .gitignore && git commit -m "Release <session>" && git push
+# ------------------------------------------------------------------
+labs/s02-observability/
+labs/s03-resilience-1/
+labs/s04-resilience-2/
+labs/s05-automation/
+labs/s06-aiops-agentops/
+labs/s07-security/
+labs/s08-transformation-1/
+labs/s09-transformation-2-finops/
+labs/s10-managed-services/

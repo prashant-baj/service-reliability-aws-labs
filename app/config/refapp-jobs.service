@@ -1,0 +1,13 @@
+[Unit]
+Description=Reference app jobs
+After=network-online.target refapp-seed.service
+
+[Service]
+EnvironmentFile=/etc/refapp.env
+WorkingDirectory=/opt/refapp
+ExecStart=/bin/bash -c 'OTEL_RESOURCE_ATTRIBUTES=service.name=refapp-report,deployment.environment=$REFAPP_GROUP exec opentelemetry-instrument python3 /opt/refapp/jobs.py'
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

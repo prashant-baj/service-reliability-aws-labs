@@ -1,0 +1,35 @@
+theme: default
+size: [14, 5.6]
+slide:
+  title: "SRE: the month-end night burns the error budget"
+  eyebrow: "SESSION 1 · SRE AS A STRATEGIC CAPABILITY · 6 JAN"
+  caption: "1 The month-end switch starts the report job and the backup together · 2 Both hit the master database · 3 Application Signals measures each SLI against its SLO · 4 The burn-rate alarm fires · 5 The group reads the budget on its dashboard and applies its policy"
+elements:
+  - zone: {id: trig, at: [0, 0, 2.7, 4.75], label: Month-end night, color: teal, cols: 1,
+           cards: [{id: sw, icon: aws/management/systems-manager, title: Month-end switch, sub: SSM parameter},
+                   {id: rep, icon: aws/compute/ec2, title: Report job, sub: heavy queries},
+                   {id: bk, icon: aws/storage/backup, title: AWS Backup, sub: nightly backup}]}
+  - zone: {id: app, at: [3.2, 0, 2.7, 4.75], label: The app, color: blue, cols: 1,
+           cards: [{id: ec2, icon: aws/compute/ec2-auto-scaling, title: App servers, sub: daytime requests},
+                   {id: db, icon: aws/database/rds, title: Master database, sub: one database for all},
+                   {id: s3, icon: aws/storage/simple-storage-service-s3, title: Report bucket, sub: report lands here}]}
+  - zone: {id: slo, at: [6.4, 0, 4.0, 4.75], label: "SLIs and SLOs (Application Signals)", color: orange, cols: 1,
+           cards: [{id: s1, icon: report, title: Report ready, sub: "SLO: 99% of runs by 6 am"},
+                   {id: s2, icon: backup, title: Backup complete, sub: "SLO: within 4-hour RPO"},
+                   {id: s3l, icon: gauge, title: App latency, sub: "SLO: 95% under 1 s"}]}
+  - zone: {id: act, at: [10.9, 0, 3.1, 4.75], label: What the group sees, color: purple, cols: 1,
+           cards: [{id: al, icon: aws/management/cloudwatch-alarm, title: Burn-rate alarm, sub: budget burning fast},
+                   {id: dash, icon: dashboard, title: Group dashboard, sub: budget left},
+                   {id: pol, icon: document, title: Budget policy, sub: "freeze changes · fix first"}]}
+  - arrow: {from: sw.b, to: rep.t, route: straight, color: teal}
+  - arrow: {from: rep.r, to: db.l, color: blue}
+  - arrow: {from: bk.r, to: db.l@0.7, color: blue}
+  - arrow: {from: db.b, to: s3.t, route: straight, color: blue, dashed: true}
+  - arrow: {from: s3.r, to: s1.l, color: orange, dashed: true}
+  - arrow: {from: db.r, to: s2.l, color: orange, dashed: true}
+  - arrow: {from: ec2.r, to: s3l.l, color: orange, dashed: true}
+  - arrow: {from: s1.r, to: al.l, color: purple}
+  - arrow: {from: al.b, to: dash.t, route: straight, color: purple}
+  - arrow: {from: dash.b, to: pol.t, route: straight, color: purple}
+  - badges: [[sw, 1], [db, 2], [s1, 3], [al, 4], [dash, 5]]
+  - bar: {at: [0, 5.0, 14, 0.6], text: "Participants create: 3 SLOs · 1 burn-rate alarm · 1 dashboard (named with initials) · Deliverable: SLO sheet and error-budget policy"}

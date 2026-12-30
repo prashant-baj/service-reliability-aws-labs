@@ -1,0 +1,32 @@
+theme: default
+size: [14, 5.6]
+slide:
+  title: "Deployment: from the VDI to a running app"
+  eyebrow: "REF-APP · DEPLOYMENT (5 JAN)"
+  caption: "1 Clone the repo · 2 Sign in with aws sso login (no keys) · 3 terraform init uses the group's state bucket · 4 terraform plan, read it, terraform apply · 5 The app is built inside the guardrails"
+elements:
+  - zone: {id: vdi, at: [0, 0, 2.6, 4.75], label: Participant VDI, color: teal, cols: 1,
+           cards: [{id: user, icon: user, title: Participant, sub: one group member},
+                   {id: git, icon: git, title: Git repo, sub: ref-app},
+                   {id: tf, icon: onprem/iac/terraform, title: Terraform, sub: "init · plan · apply"}]}
+  - zone: {id: sign, at: [3.1, 0, 2.9, 4.75], label: Sign-in, color: purple, cols: 1,
+           cards: [{id: sso, icon: aws/security/single-sign-on, title: Identity Center, sub: "portal · MFA"},
+                   {id: role, icon: aws/security/identity-and-access-management-iam, title: LabParticipant, sub: "role · boundary"}]}
+  - zone: {id: acct, at: [6.5, 0, 3.5, 4.75], label: Group AWS account, color: blue, cols: 1,
+           cards: [{id: state, icon: aws/storage/simple-storage-service-s3, title: State bucket, sub: "Terraform state · lock"},
+                   {id: stack, icon: aws/network/vpc, title: Lab app, sub: "VPC · ALB · EC2 · RDS · S3"},
+                   {id: tags, icon: aws/cost/cost-explorer, title: Tags, sub: "Group · Session · Component"}]}
+  - zone: {id: guard, at: [10.5, 0, 3.5, 4.75], label: Guardrails (lab team), color: red, cols: 1,
+           cards: [{id: scp, icon: aws/management/organizations, title: Organizations SCPs, sub: "Mumbai only · small sizes"},
+                   {id: trail, icon: aws/management/cloudtrail, title: CloudTrail, sub: every action logged},
+                   {id: bud, icon: aws/cost/budgets, title: Budgets, sub: weekly alarm}]}
+  - arrow: {from: user.b, to: git.t, route: straight, color: teal}
+  - arrow: {from: git.b, to: tf.t, route: straight, color: teal}
+  - arrow: {from: user.r, to: sso.l, color: purple, label: sso login}
+  - arrow: {from: sso.b, to: role.t, route: straight, color: purple}
+  - arrow: {from: tf.r, to: role.b, color: purple, label: uses role}
+  - arrow: {from: role.r, to: state.l, color: blue, label: init}
+  - arrow: {from: role.r, to: stack.l, color: blue, label: apply}
+  - arrow: {from: scp.l, to: stack.r, color: red, dashed: true}
+  - badges: [[git, 1], [sso, 2], [state, 3], [tf, 4], [stack, 5]]
+  - bar: {at: [0, 5.0, 14, 0.6], text: "About 30–40 minutes, mostly the database build · one person runs apply, the group watches · one-click link kept as fallback"}

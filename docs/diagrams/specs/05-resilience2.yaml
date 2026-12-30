@@ -1,0 +1,33 @@
+theme: default
+size: [14, 5.6]
+slide:
+  title: "Resilience 2: fail one Availability Zone, on purpose"
+  eyebrow: "SESSION 4 · RESILIENCE PART 2 (CHAOS AS VALIDATION) · 20 JAN"
+  caption: "1 The group writes the hypothesis and steady state · 2 Fault Injection Service cuts AZ-a during the month-end run · 3 The load balancer and Auto Scaling move traffic to AZ-b · 4 The database fails over to the standby · 5 If the SLO alarm fires, the experiment stops itself"
+elements:
+  - zone: {id: exp, at: [0, 0, 2.8, 4.75], label: Experiment, color: red, cols: 1,
+           cards: [{id: hyp, icon: document, title: Hypothesis, sub: "steady state · limits"},
+                   {id: fis, icon: warning, title: Fault Injection, sub: "FIS · AZ-a fault"},
+                   {id: stop, icon: aws/management/cloudwatch-alarm, title: Stop condition, sub: SLO alarm}]}
+  - zone: {id: aza, at: [3.3, 0, 3.2, 4.75], label: "Availability Zone a (fault)", color: grey, cols: 1,
+           cards: [{id: ea, icon: aws/compute/ec2, title: App server a, sub: stopped by FIS},
+                   {id: dba, icon: aws/database/rds, title: Database primary, sub: failover forced}]}
+  - zone: {id: azb, at: [7.0, 0, 3.2, 4.75], label: "Availability Zone b", color: blue, cols: 1,
+           cards: [{id: alb, icon: aws/network/elb-application-load-balancer, title: Load balancer, sub: sends traffic to b},
+                   {id: eb, icon: aws/compute/ec2-auto-scaling, title: App server b, sub: "+ new one from ASG"},
+                   {id: dbb, icon: aws/database/rds, title: Database standby, sub: becomes primary}]}
+  - zone: {id: obs, at: [10.7, 0, 3.3, 4.75], label: What the group watches, color: orange, cols: 1,
+           cards: [{id: dash, icon: aws/management/cloudwatch, title: Dashboard, sub: "errors · latency"},
+                   {id: slo, icon: gauge, title: SLO status, sub: budget used},
+                   {id: pir, icon: document, title: Review, sub: blameless notes}]}
+  - arrow: {from: hyp.b, to: fis.t, route: straight, color: red}
+  - arrow: {from: fis.r, to: ea.l, color: red}
+  - arrow: {from: fis.r, to: dba.l, color: red}
+  - arrow: {from: alb.b, to: eb.t, route: straight, color: blue}
+  - arrow: {from: dba.r, to: dbb.l, color: blue, dashed: true}
+  - arrow: {from: eb.r, to: dash.l, color: orange, dashed: true}
+  - arrow: {from: slo.l, to: stop.r, color: red, dashed: true, via: [[10.45, 2.4], [10.45, 4.6], [2.95, 4.6], [2.95, 3.9]]}
+  - arrow: {from: dash.b, to: slo.t, route: straight, color: orange}
+  - arrow: {from: slo.b, to: pir.t, route: straight, color: orange}
+  - badges: [[hyp, 1], [fis, 2], [eb, 3], [dbb, 4], [stop, 5]]
+  - bar: {at: [0, 5.0, 14, 0.6], text: "Participants create: an experiment template and one run · Deliverable: experiment card, escalation path, runbook, post-incident review"}

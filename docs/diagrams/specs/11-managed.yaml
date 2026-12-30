@@ -1,0 +1,34 @@
+theme: default
+size: [14, 5.6]
+slide:
+  title: "Managed services: run six customers from one operations view"
+  eyebrow: "SESSION 10 · DESIGNING FOR MANAGED SERVICES · 10 FEB"
+  caption: "1 Each group account stands for one customer · 2 The facilitator account acts as the provider's operations centre · 3 Dashboards, Config and CloudTrail roll up across accounts · 4 A monthly service review uses SLOs and incidents · 5 Actions go to the improvement backlog"
+elements:
+  - zone: {id: cust, at: [0, 0, 3.0, 4.75], label: Customer accounts, color: teal, cols: 2,
+           cards: [{id: g1, icon: aws/management/organizations-account, title: G1, sub: ""},
+                   {id: g2, icon: aws/management/organizations-account, title: G2, sub: ""},
+                   {id: g3, icon: aws/management/organizations-account, title: G3, sub: ""},
+                   {id: g4, icon: aws/management/organizations-account, title: G4, sub: ""},
+                   {id: g5, icon: aws/management/organizations-account, title: G5, sub: ""},
+                   {id: g6, icon: aws/management/organizations-account, title: G6, sub: ""}]}
+  - zone: {id: ops, at: [3.5, 0, 3.4, 4.75], label: Operations account, color: blue, cols: 1,
+           cards: [{id: cw, icon: aws/management/cloudwatch, title: Cross-account view, sub: CloudWatch dashboards},
+                   {id: cfg, icon: aws/management/config, title: Config aggregator, sub: compliance roll-up},
+                   {id: ct, icon: aws/management/cloudtrail, title: Organisation trail, sub: who changed what}]}
+  - zone: {id: rev, at: [7.4, 0, 3.4, 4.75], label: Service management, color: orange, cols: 1,
+           cards: [{id: sr, icon: presentation, title: Service review, sub: "monthly · per customer"},
+                   {id: ho, icon: handshake, title: Handoff, sub: "project → BAU"},
+                   {id: imp, icon: update, title: Improvement backlog, sub: continual improvement}]}
+  - zone: {id: out, at: [11.3, 0, 2.7, 4.75], label: Output, color: purple, cols: 1,
+           cards: [{id: om, icon: hierarchy, title: Operating model, sub: "roles · cadence"},
+                   {id: sre, icon: map, title: SRE roadmap, sub: adoption steps}]}
+  - bus: {from: [g2, g4, g6], to: cw, color: blue}
+  - arrow: {from: cw.b, to: cfg.t, route: straight, color: blue}
+  - arrow: {from: cfg.b, to: ct.t, route: straight, color: blue}
+  - arrow: {from: cw.r, to: sr.l, color: orange}
+  - arrow: {from: sr.b, to: ho.t, route: straight, color: orange}
+  - arrow: {from: ho.b, to: imp.t, route: straight, color: orange}
+  - arrow: {from: imp.r, to: om.l, color: purple}
+  - badges: [[g1, 1], [cw, 2], [cfg, 3], [sr, 4], [imp, 5]]
+  - bar: {at: [0, 5.0, 14, 0.6], text: "Participants view CloudTrail, Config and dashboards · facilitator shows the roll-up · Deliverable: managed services operating model and SRE adoption roadmap"}

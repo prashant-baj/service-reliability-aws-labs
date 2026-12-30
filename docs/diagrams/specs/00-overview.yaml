@@ -1,0 +1,35 @@
+theme: default
+size: [14, 5.6]
+slide:
+  title: "Reference app: the customer's core business application"
+  eyebrow: "REF-APP · OVERVIEW"
+  caption: "1 Staff in 9 countries use the app by day · 2 App servers write to the master database · 3 At night AWS Backup takes the recovery point · 4 At month-end the report job runs heavy queries and writes reports to S3 · 5 CloudWatch watches it all"
+elements:
+  - zone: {id: acc, at: [0, 0, 2.6, 4.75], label: Users, color: teal, cols: 1,
+           cards: [{id: staff, icon: users, title: Customer staff, sub: "9 countries · by day"},
+                   {id: gen, icon: aws/compute/ec2, title: Load generator, sub: "simulated staff · switches"},
+                   {id: comp, icon: report, title: Compliance team, sub: reads reports by 6 am}]}
+  - zone: {id: app, at: [3.1, 0, 2.7, 4.75], label: Application tier, color: blue, cols: 1,
+           cards: [{id: alb, icon: aws/network/elb-application-load-balancer, title: Load balancer, sub: "ALB · 2 AZs"},
+                   {id: ec2, icon: aws/compute/ec2-auto-scaling, title: App servers, sub: "2 × EC2 · Auto Scaling"},
+                   {id: rep, icon: aws/compute/ec2, title: Report job, sub: month-end queries}]}
+  - zone: {id: data, at: [6.3, 0, 2.7, 4.75], label: Data tier, color: green, cols: 1,
+           cards: [{id: db, icon: aws/database/rds, title: Master database, sub: "RDS · Multi-AZ"},
+                   {id: rr, icon: aws/database/rds-instance, title: Read replica, sub: added on 8 Jan},
+                   {id: s3, icon: aws/storage/simple-storage-service-s3, title: Report bucket, sub: S3}]}
+  - zone: {id: ops, at: [9.5, 0, 4.5, 4.75], label: Operations services, color: orange, cols: 2,
+           cards: [{id: cw, icon: aws/management/cloudwatch, title: CloudWatch, sub: "metrics · logs · SLOs"},
+                   {id: xr, icon: aws/devtools/x-ray, title: X-Ray, sub: traces},
+                   {id: bk, icon: aws/storage/backup, title: AWS Backup, sub: nightly 11 pm},
+                   {id: ssm, icon: aws/management/systems-manager, title: Systems Manager, sub: "switches · runbooks"},
+                   {id: sec, icon: aws/security/security-hub, title: Security Hub, sub: "+ GuardDuty"},
+                   {id: cfg, icon: aws/management/config, title: AWS Config, sub: rules}]}
+  - bus: {from: [staff, gen], to: alb, color: blue}
+  - arrow: {from: alb.b, to: ec2.t, route: straight, color: blue}
+  - arrow: {from: ec2.r, to: db.l, color: green}
+  - arrow: {from: rep.r, to: rr.l, color: green, dashed: true}
+  - arrow: {from: rep.r, to: s3.l, color: green}
+  - arrow: {from: db.b, to: rr.t, route: straight, color: green, dashed: true}
+  - arrow: {from: bk.l, to: db.r, color: orange, dashed: true}
+  - badges: [[staff, 1], [ec2, 2], [bk, 3], [rep, 4], [cw, 5]]
+  - bar: {at: [0, 5.0, 14, 0.6], text: "Asia Pacific (Mumbai) · one AWS account per group · built by Terraform from the VDI · tags: Group, Session, Component"}

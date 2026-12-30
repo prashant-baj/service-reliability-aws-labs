@@ -1,0 +1,13 @@
+[Unit]
+Description=Reference app load generator
+After=refapp-seed.service
+
+[Service]
+EnvironmentFile=/etc/refapp.env
+WorkingDirectory=/opt/refapp
+ExecStart=/usr/bin/python3 /opt/refapp/loadgen.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,34 @@
+theme: default
+size: [14, 5.6]
+slide:
+  title: "Security: trust boundaries, findings and the agent's access"
+  eyebrow: "SESSION 7 · SECURITY ARCHITECTURE FOR MODERN SERVICES · 29 JAN"
+  caption: "1 Only the load balancer faces the internet · 2 App and data sit in private subnets, encrypted, in Mumbai only · 3 GuardDuty and Config checks raise findings · 4 Security Hub brings them together for the group to rank · 5 Access Analyzer shows who can reach what, including the agent"
+elements:
+  - zone: {id: pub, at: [0, 0, 2.6, 4.75], label: Public subnet, color: red, cols: 1,
+           cards: [{id: users, icon: users, title: Staff, sub: "9 countries · HTTPS"},
+                   {id: alb, icon: aws/network/elb-application-load-balancer, title: Load balancer, sub: only public entry}]}
+  - zone: {id: priv, at: [3.1, 0, 3.2, 4.75], label: "Private subnets · Mumbai only", color: blue, cols: 1,
+           cards: [{id: ec2, icon: aws/compute/ec2-auto-scaling, title: App servers, sub: no public IP},
+                   {id: db, icon: aws/database/rds, title: Master and replica, sub: "encrypted · regulated data"},
+                   {id: s3, icon: aws/storage/simple-storage-service-s3, title: Report bucket, sub: "private · encrypted"}]}
+  - zone: {id: det, at: [6.8, 0, 3.6, 4.75], label: Detect, color: orange, cols: 1,
+           cards: [{id: gd, icon: aws/security/guardduty, title: GuardDuty, sub: "flow logs · DNS · CloudTrail"},
+                   {id: cfg, icon: aws/management/config, title: Config checks, sub: best-practice rules},
+                   {id: sh, icon: aws/security/security-hub, title: Security Hub, sub: findings ranked}]}
+  - zone: {id: acc, at: [10.9, 0, 3.1, 4.75], label: Who can do what, color: purple, cols: 1,
+           cards: [{id: aa, icon: aws/security/identity-and-access-management-iam-access-analyzer, title: Access Analyzer, sub: over-broad access},
+                   {id: agent, icon: robot, title: Agent role, sub: from session 6},
+                   {id: dba, icon: user-secure, title: Reporting DBAs, sub: replica access only}]}
+  - arrow: {from: users.b, to: alb.t, route: straight, color: red}
+  - arrow: {from: alb.r, to: ec2.l, color: blue}
+  - arrow: {from: ec2.b, to: db.t, route: straight, color: blue}
+  - arrow: {from: db.b, to: s3.t, route: straight, color: blue}
+  - arrow: {from: ec2.r, to: gd.l, color: orange, dashed: true}
+  - arrow: {from: db.r, to: cfg.l, color: orange, dashed: true}
+  - arrow: {from: gd.b, to: cfg.t, route: straight, color: orange}
+  - arrow: {from: cfg.b, to: sh.t, route: straight, color: orange}
+  - arrow: {from: aa.b, to: agent.t, route: straight, color: purple, dashed: true}
+  - arrow: {from: agent.b, to: dba.t, route: straight, color: purple, dashed: true}
+  - badges: [[alb, 1], [db, 2], [gd, 3], [sh, 4], [aa, 5]]
+  - bar: {at: [0, 5.0, 14, 0.6], text: "Participants rank findings and set their status · no changes to security settings · Deliverable: threat model and control matrix (residency, PII, approvals)"}

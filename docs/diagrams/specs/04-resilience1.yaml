@@ -1,0 +1,31 @@
+theme: default
+size: [14, 5.6]
+slide:
+  title: "Resilience 1: can we recover in time, and from where?"
+  eyebrow: "SESSION 3 · RESILIENCE AND RELIABILITY PART 1 · 18 JAN"
+  caption: "1 Terraform state tells Resilience Hub what the app is · 2 The group sets RTO/RPO · 3 Resilience Hub shows where targets are missed · 4 The group restores last night's backup and times it · 5 The group compares DR options and decides"
+elements:
+  - zone: {id: app, at: [0, 0, 3.4, 4.75], label: "Mumbai region · 2 Availability Zones", color: blue, cols: 1,
+           cards: [{id: ec2, icon: aws/compute/ec2-auto-scaling, title: App servers, sub: "AZ-a · AZ-b"},
+                   {id: db, icon: aws/database/rds, title: Master database, sub: "primary AZ-a · standby AZ-b"},
+                   {id: rr, icon: aws/database/rds-instance, title: Read replica, sub: reports}]}
+  - zone: {id: rh, at: [3.9, 0, 3.2, 4.75], label: Assessment, color: orange, cols: 1,
+           cards: [{id: state, icon: aws/storage/simple-storage-service-s3, title: Terraform state, sub: app definition},
+                   {id: hub, icon: shield-check, title: Resilience Hub, sub: assess against policy},
+                   {id: pol, icon: document, title: RTO/RPO policy, sub: "e.g. RTO 4 h · RPO 4 h"}]}
+  - zone: {id: rec, at: [7.6, 0, 3.0, 4.75], label: Recovery test, color: green, cols: 1,
+           cards: [{id: bk, icon: aws/storage/backup, title: AWS Backup, sub: backup vault},
+                   {id: rp, icon: backup, title: Recovery point, sub: last night},
+                   {id: rest, icon: aws/database/rds-instance, title: Restored database, sub: "timed · then deleted"}]}
+  - zone: {id: dr, at: [11.1, 0, 2.9, 4.75], label: DR options, color: purple, cols: 1,
+           cards: [{id: o1, icon: aws/database/rds, title: Second AZ only, sub: what we have now},
+                   {id: o2, icon: building, title: Chennai DC, sub: on-premises copy},
+                   {id: o3, icon: cloud, title: Second region, sub: "copy · pilot light"}]}
+  - arrow: {from: state.b, to: hub.t, route: straight, color: orange}
+  - arrow: {from: pol.t, to: hub.b, route: straight, color: orange}
+  - arrow: {from: hub.l, to: db.r, color: orange, dashed: true, label: assess}
+  - arrow: {from: bk.b, to: rp.t, route: straight, color: green}
+  - arrow: {from: rp.b, to: rest.t, route: straight, color: green}
+  - arrow: {from: rest.r, to: o1.l, color: purple, dashed: true}
+  - badges: [[state, 1], [pol, 2], [hub, 3], [rest, 4], [o2, 5]]
+  - bar: {at: [0, 5.0, 14, 0.6], text: "Participants create: Resilience Hub app, policy, assessment · one timed restore · Deliverable: DR decision record with RTO/RPO, failure-domain map, trade-offs"}

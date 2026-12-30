@@ -1,0 +1,35 @@
+theme: default
+size: [14, 5.6]
+slide:
+  title: "Observability: green servers, late report, then the fix"
+  eyebrow: "SESSION 2 · OBSERVABILITY ARCHITECTURE · 8 JAN"
+  caption: "1 Agents send metrics, logs, traces · 2 Server dashboards stay green · 3 The report trace shows queries waiting on the master · 4 Logs show the backup at the same time · 5 The group adds the replica with Terraform"
+elements:
+  - zone: {id: app, at: [0, 0, 2.7, 4.75], label: The app, color: blue, cols: 1,
+           cards: [{id: ec2, icon: aws/compute/ec2-auto-scaling, title: App servers, sub: OpenTelemetry agent},
+                   {id: rep, icon: aws/compute/ec2, title: Report job, sub: OpenTelemetry agent},
+                   {id: bk, icon: aws/storage/backup, title: AWS Backup, sub: same time window}]}
+  - zone: {id: data, at: [3.2, 0, 2.7, 4.75], label: Database, color: green, cols: 1,
+           cards: [{id: db, icon: aws/database/rds, title: Master database, sub: "waits · locks"},
+                   {id: rr, icon: aws/database/rds-instance, title: Read replica, sub: added in this lab},
+                   {id: tf, icon: onprem/iac/terraform, title: Terraform change, sub: "uncomment · plan · apply"}]}
+  - zone: {id: tel, at: [6.4, 0, 4.0, 4.75], label: Telemetry, color: orange, cols: 2,
+           cards: [{id: lg, icon: aws/management/cloudwatch-logs, title: Logs, sub: Logs Insights},
+                   {id: met, icon: aws/management/cloudwatch, title: Metrics, sub: "CPU · DB load"},
+                   {id: map, icon: hierarchy, title: Service map, sub: App Signals},
+                   {id: tr, icon: aws/devtools/x-ray, title: Traces, sub: X-Ray}]}
+  - zone: {id: see, at: [10.9, 0, 3.1, 4.75], label: What the group finds, color: purple, cols: 1,
+           cards: [{id: green, icon: check, title: Servers green, sub: CPU looks fine},
+                   {id: slow, icon: warning, title: Report slow, sub: queries wait on master},
+                   {id: gap, icon: document, title: Gap list, sub: signals that were missing}]}
+  - arrow: {from: ec2.r, to: db.l, color: green}
+  - arrow: {from: rep.r, to: db.l@0.7, color: green}
+  - arrow: {from: bk.r, to: db.l@0.9, color: green, dashed: true}
+  - arrow: {from: tf.t, to: rr.b, route: straight, color: green}
+  - arrow: {from: db.b, to: rr.t, route: straight, color: green, dashed: true}
+  - arrow: {from: db.r, to: lg.l, color: orange, dashed: true}
+  - arrow: {from: met.r, to: green.l, color: purple}
+  - arrow: {from: tr.r, to: slow.l, color: purple}
+  - arrow: {from: slow.b, to: gap.t, route: straight, color: purple}
+  - badges: [[ec2, 1], [green, 2], [tr, 3], [lg, 4], [tf, 5]]
+  - bar: {at: [0, 5.0, 14, 0.6], text: "Participants create: a dashboard · a saved Logs Insights query · the replica change · Deliverable: signal and topology map, gap list, platform scorecard"}

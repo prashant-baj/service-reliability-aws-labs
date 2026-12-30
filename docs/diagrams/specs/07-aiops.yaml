@@ -1,0 +1,35 @@
+theme: default
+size: [14, 5.6]
+slide:
+  title: "AIOps and AgentOps: the agent investigates, people decide"
+  eyebrow: "SESSION 6 · AIOPS, AIRE, GENAI AND AGENTOPS · 27 JAN"
+  caption: "1 The incident switch makes reports late again · 2 Anomaly detection flags it · 3 The agent reads metrics, logs, traces and recent changes · 4 It proposes a root cause and a runbook · 5 The group approves or rejects; every step is logged"
+elements:
+  - zone: {id: sig, at: [0, 0, 2.8, 4.75], label: Signals, color: orange, cols: 1,
+           cards: [{id: inc, icon: warning, title: Incident switch, sub: reports late again},
+                   {id: an, icon: aws/management/cloudwatch, title: Anomaly detection, sub: "backup time · lag"},
+                   {id: ev, icon: aws/management/cloudtrail, title: Recent changes, sub: CloudTrail}]}
+  - zone: {id: ag, at: [3.3, 0, 3.4, 4.75], label: AI agent, color: purple, cols: 1,
+           cards: [{id: dva, icon: robot, title: AWS DevOps Agent, sub: investigation},
+                   {id: rc, icon: search, title: Root cause, sub: "with evidence links"},
+                   {id: fix, icon: aws/management/systems-manager-automation, title: Proposed runbook, sub: from session 5}]}
+  - zone: {id: hum, at: [7.2, 0, 3.4, 4.75], label: Human in the loop, color: blue, cols: 1,
+           cards: [{id: grp, icon: users, title: Group decision, sub: "approve · reject"},
+                   {id: role, icon: aws/security/identity-and-access-management-iam, title: Agent role, sub: least privilege},
+                   {id: aud, icon: aws/management/cloudtrail, title: Audit trail, sub: every step logged}]}
+  - zone: {id: gen, at: [11.1, 0, 2.9, 4.75], label: GenAI feature, color: teal, cols: 1,
+           cards: [{id: br, icon: aws/ml/bedrock, title: Amazon Bedrock, sub: report summary},
+                   {id: gr, icon: shield-check, title: Guardrails, sub: "no PII · on topic"},
+                   {id: tok, icon: chart-bar, title: Token use, sub: for FinOps on 4 Feb}]}
+  - arrow: {from: inc.b, to: an.t, route: straight, color: orange}
+  - arrow: {from: an.r, to: dva.l, color: purple}
+  - arrow: {from: ev.r, to: dva.l@0.7, color: purple, dashed: true}
+  - arrow: {from: dva.b, to: rc.t, route: straight, color: purple}
+  - arrow: {from: rc.b, to: fix.t, route: straight, color: purple}
+  - arrow: {from: fix.r, to: grp.l, color: blue}
+  - arrow: {from: grp.b, to: role.t, route: straight, color: blue, label: if approved}
+  - arrow: {from: role.b, to: aud.t, route: straight, color: blue}
+  - arrow: {from: br.b, to: gr.t, route: straight, color: teal}
+  - arrow: {from: gr.b, to: tok.t, route: straight, color: teal}
+  - badges: [[inc, 1], [an, 2], [dva, 3], [fix, 4], [grp, 5]]
+  - bar: {at: [0, 5.0, 14, 0.6], text: "Participants create: 2 anomaly detectors · 1 investigation · approve or reject · Deliverable: AIOps/AgentOps use case with guardrails and MTTR target"}

@@ -1,0 +1,46 @@
+#!/bin/bash
+# Reference app start-up. Role: ${role}. App version: ${app_hash}
+set -euxo pipefail
+exec > >(tee /var/log/refapp-bootstrap.log) 2>&1
+
+dnf install -y python3-pip postgresql16 amazon-cloudwatch-agent jq
+pip3 install --quiet flask psycopg2-binary boto3 requests aws-opentelemetry-distro
+opentelemetry-bootstrap -a install || true
+
+mkdir -p /opt/refapp /var/log/refapp
+aws s3 cp --recursive s3://${artifacts}/app/ /opt/refapp/ --region ${region}
+
+cat > /etc/refapp.env <<ENV
+REFAPP_GROUP=${group}
+AWS_REGION=${region}
+AWS_DEFAULT_REGION=${region}
+DB_HOST=${db_host}
+DB_SECRET_ARN=${db_secret}
+REPORTS_BUCKET=${reports}
+ALB_DNS=${alb_dns}
+OTEL_METRICS_EXPORTER=none
+OTEL_LOGS_EXPORTER=none
+OTEL_AWS_APPLICATION_SIGNALS_ENABLED=true
+OTEL_PYTHON_DISTRO=aws_distro
+OTEL_PYTHON_CONFIGURATOR=aws_configurator
+OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+OTEL_TRACES_SAMPLER=xray
+OTEL_TRACES_SAMPLER_ARG=endpoint=http://localhost:2000
+OTEL_AWS_APPLICATION_SIGNALS_EXPORTER_ENDPOINT=http://localhost:4316/v1/metrics
+OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://localhost:4316/v1/traces
+ENV
+
+# CloudWatch agent: ships logs and receives Application Signals telemetry.
+sed "s/__GROUP__/${group}/g" /opt/refapp/config/cwagent.json > /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
+/opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -s \
+  -c file:/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
+
+if [ "${role}" = "web" ]; then
+  cp /opt/refapp/config/refapp-web.service /etc/systemd/system/
+  systemctl daemon-reload && systemctl enable --now refapp-web
+else
+  for s in refapp-seed refapp-jobs refapp-loadgen; do cp /opt/refapp/config/$s.service /etc/systemd/system/; done
+  systemctl daemon-reload
+  systemctl enable --now refapp-seed
+  systemctl enable --now refapp-jobs refapp-loadgen
+fi

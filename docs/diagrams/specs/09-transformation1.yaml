@@ -1,0 +1,34 @@
+theme: default
+size: [14, 5.6]
+slide:
+  title: "Transformation 1: review the estate with evidence from every lab"
+  eyebrow: "SESSION 8 · TRANSFORMATION AND OPTIMIZATION PART 1 · 1 FEB"
+  caption: "1 The group defines the app as a workload in the Well-Architected Tool · 2 It answers the review using evidence from sessions 1 to 7 · 3 The tool lists high and medium risks · 4 The group maps each risk to debt, toil, automation or SLO gaps · 5 The result is the opportunity map"
+elements:
+  - zone: {id: ev, at: [0, 0, 4.2, 4.75], label: Evidence from earlier labs, color: teal, cols: 2,
+           cards: [{id: e1, icon: gauge, title: SLOs, sub: sessions 1–2},
+                   {id: e2, icon: shield-check, title: DR gaps, sub: session 3},
+                   {id: e3, icon: warning, title: FIS results, sub: session 4},
+                   {id: e4, icon: aws/management/systems-manager-automation, title: Runbooks, sub: session 5},
+                   {id: e5, icon: robot, title: Agent findings, sub: session 6},
+                   {id: e6, icon: aws/security/security-hub, title: Security Hub, sub: session 7}]}
+  - zone: {id: wa, at: [4.7, 0, 2.9, 4.75], label: Review, color: blue, cols: 1,
+           cards: [{id: wl, icon: aws/management/well-architected-tool, title: Workload, sub: this app},
+                   {id: pil, icon: layers, title: Six pillars, sub: questions answered},
+                   {id: risk, icon: alert, title: Risks, sub: "high · medium"}]}
+  - zone: {id: gap, at: [8.1, 0, 3.5, 4.75], label: Gap types, color: orange, cols: 1,
+           cards: [{id: g1, icon: code, title: Debt, sub: ""},
+                   {id: g2, icon: engineer, title: Toil, sub: ""},
+                   {id: g3, icon: workflow, title: Automation, sub: ""},
+                   {id: g4, icon: gauge, title: SLO gaps, sub: ""}]}
+  - zone: {id: out, at: [12.0, 0, 2.0, 4.75], label: Output, color: purple, cols: 1,
+           cards: [{id: map, icon: grid, title: Map, sub: value vs effort}]}
+  - arrow: {from: e2.r, to: wl.l, color: blue}
+  - arrow: {from: e4.r, to: pil.l, color: blue}
+  - arrow: {from: e6.r, to: risk.l, color: blue}
+  - arrow: {from: wl.b, to: pil.t, route: straight, color: blue}
+  - arrow: {from: pil.b, to: risk.t, route: straight, color: blue}
+  - arrow: {from: risk.r, to: g3.l, color: orange}
+  - arrow: {from: g4.r, to: map.l, color: purple}
+  - badges: [[wl, 1], [e1, 2], [risk, 3], [g1, 4], [map, 5]]
+  - bar: {at: [0, 5.0, 14, 0.6], text: "Participants create: one Well-Architected workload per group · nothing is built · Deliverable: evidence-based transformation opportunity map"}

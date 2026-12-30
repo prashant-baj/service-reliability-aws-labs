@@ -1,0 +1,33 @@
+theme: default
+size: [14, 5.6]
+slide:
+  title: "Transformation 2: what does each month-end run cost?"
+  eyebrow: "SESSION 9 · TRANSFORMATION PART 2 (ROADMAP, AI FINOPS) · 4 FEB"
+  caption: "1 Every resource carries Group, Session and Component tags · 2 Cost Explorer splits cost by component · 3 The group compares a replica everywhere with replicas only where needed · 4 It works out cost per month-end run and the AI summary's token cost · 5 The numbers order the roadmap"
+elements:
+  - zone: {id: res, at: [0, 0, 3.0, 4.75], label: Tagged resources, color: teal, cols: 1,
+           cards: [{id: db, icon: aws/database/rds, title: Database, sub: "master · replica"},
+                   {id: ec2, icon: aws/compute/ec2, title: Compute, sub: "app · report job"},
+                   {id: oth, icon: aws/storage/backup, title: Backup and logs, sub: "storage · CloudWatch"}]}
+  - zone: {id: ce, at: [3.5, 0, 3.2, 4.75], label: Cost data, color: blue, cols: 1,
+           cards: [{id: cx, icon: aws/cost/cost-explorer, title: Cost Explorer, sub: by Component tag},
+                   {id: bud, icon: aws/cost/budgets, title: Budgets, sub: group budget},
+                   {id: br, icon: aws/ml/bedrock, title: Bedrock tokens, sub: report summary}]}
+  - zone: {id: calc, at: [7.2, 0, 3.6, 4.75], label: Unit cost, color: orange, cols: 1,
+           cards: [{id: u1, icon: calculator, title: Cost per run, sub: month-end cost ÷ runs},
+                   {id: u2, icon: exchange, title: Replica choice, sub: "all regions vs affected"},
+                   {id: u3, icon: chart-bar, title: AI cost, sub: tokens × price × runs}]}
+  - zone: {id: rm, at: [11.3, 0, 2.7, 4.75], label: Roadmap, color: purple, cols: 1,
+           cards: [{id: qw, icon: bolt, title: Quick wins, sub: low cost · fast},
+                   {id: sb, icon: map, title: Strategic bets, sub: bigger value},
+                   {id: kpi, icon: gauge, title: KPI baseline, sub: "MTTR · toil · SLO"}]}
+  - arrow: {from: db.r, to: cx.l, color: blue}
+  - arrow: {from: ec2.r, to: cx.l@0.7, color: blue}
+  - arrow: {from: oth.r, to: cx.l@0.9, color: blue, dashed: true}
+  - arrow: {from: cx.r, to: u1.l, color: orange}
+  - arrow: {from: cx.r, to: u2.l, color: orange}
+  - arrow: {from: br.r, to: u3.l, color: orange}
+  - arrow: {from: u1.r, to: qw.l, color: purple}
+  - arrow: {from: u2.r, to: sb.l, color: purple}
+  - badges: [[db, 1], [cx, 2], [u2, 3], [u1, 4], [qw, 5]]
+  - bar: {at: [0, 5.0, 14, 0.6], text: "Participants view and filter cost; they run one Bedrock summary · Deliverable: phased roadmap, KPI baseline, AI FinOps summary"}
